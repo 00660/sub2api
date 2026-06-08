@@ -9,16 +9,16 @@ type PaymentType = string
 
 // Supported payment type constants.
 const (
-	TypeAlipay       PaymentType = "alipay"
-	TypeWxpay        PaymentType = "wxpay"
-	TypeAlipayDirect PaymentType = "alipay_direct"
-	TypeWxpayDirect  PaymentType = "wxpay_direct"
+	TypeAlipay         PaymentType = "alipay"
+	TypeWxpay          PaymentType = "wxpay"
+	TypeAlipayDirect   PaymentType = "alipay_direct"
+	TypeWxpayDirect    PaymentType = "wxpay_direct"
 	TypeWechatPersonal PaymentType = "wechat_personal"
-	TypeStripe       PaymentType = "stripe"
-	TypeCard         PaymentType = "card"
-	TypeLink         PaymentType = "link"
-	TypeEasyPay      PaymentType = "easypay"
-	TypeAirwallex    PaymentType = "airwallex"
+	TypeStripe         PaymentType = "stripe"
+	TypeCard           PaymentType = "card"
+	TypeLink           PaymentType = "link"
+	TypeEasyPay        PaymentType = "easypay"
+	TypeAirwallex      PaymentType = "airwallex"
 )
 
 // Order status constants shared across payment and service layers.
