@@ -12113,13 +12113,17 @@ const providerKeyOptions = computed(() => [
   { value: "easypay", label: t("admin.settings.payment.providerEasypay") },
   { value: "alipay", label: t("admin.settings.payment.providerAlipay") },
   { value: "wxpay", label: t("admin.settings.payment.providerWxpay") },
+  { value: "wechat_personal", label: t("admin.settings.payment.providerWechatPersonal") },
   { value: "stripe", label: t("admin.settings.payment.providerStripe") },
   { value: "airwallex", label: t("admin.settings.payment.providerAirwallex") },
 ]);
 
 const enabledProviderKeyOptions = computed(() => {
   const enabled = form.payment_enabled_types;
-  return providerKeyOptions.value.filter((opt) => enabled.includes(opt.value));
+  return providerKeyOptions.value.filter((opt) => {
+    if (opt.value === "wechat_personal") return enabled.includes("wxpay");
+    return enabled.includes(opt.value);
+  });
 });
 
 const loadBalanceOptions = computed(() => [
@@ -12186,7 +12190,7 @@ function getProviderVisibleMethods(
         }
       });
     }
-  } else if (provider.provider_key === "wxpay") {
+  } else if (provider.provider_key === "wxpay" || provider.provider_key === "wechat_personal") {
     if (supportedTypes.length === 0) {
       methods.add("wxpay");
     } else {

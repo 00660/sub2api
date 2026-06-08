@@ -33,7 +33,7 @@ func enabledVisibleMethodsForProvider(providerKey, supportedTypes string) []stri
 				break
 			}
 		}
-	case payment.TypeWxpay:
+	case payment.TypeWxpay, payment.TypeWechatPersonal:
 		if strings.TrimSpace(supportedTypes) == "" {
 			addMethod(payment.TypeWxpay)
 			break

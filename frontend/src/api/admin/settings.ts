@@ -118,7 +118,8 @@ export type PaymentVisibleMethodSource =
   | "official_alipay"
   | "easypay_alipay"
   | "official_wxpay"
-  | "easypay_wxpay";
+  | "easypay_wxpay"
+  | "wechat_personal";
 export type WeChatConnectMode = "open" | "mp" | "mobile";
 
 export interface PaymentVisibleMethodSourceOption {
@@ -173,6 +174,11 @@ const PAYMENT_VISIBLE_METHOD_SOURCE_OPTIONS: Record<
       labelZh: "易支付微信",
       labelEn: "EasyPay WeChat Pay",
     },
+    {
+      value: "wechat_personal",
+      labelZh: "微信个人码",
+      labelEn: "Personal WeChat QR",
+    },
   ],
 };
 const PAYMENT_VISIBLE_METHOD_SOURCE_ALIASES: Record<
@@ -195,6 +201,9 @@ const PAYMENT_VISIBLE_METHOD_SOURCE_ALIASES: Record<
     official: "official_wxpay",
     easypay_wxpay: "easypay_wxpay",
     easypay: "easypay_wxpay",
+    wechat_personal: "wechat_personal",
+    personal_wxpay: "wechat_personal",
+    personal_wechat: "wechat_personal",
   },
 };
 const WECHAT_CONNECT_MODE_OPTIONS: WeChatConnectModeOption[] = [

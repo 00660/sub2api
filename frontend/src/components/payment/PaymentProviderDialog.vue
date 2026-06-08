@@ -416,6 +416,7 @@ const easyPayCustomMethods = reactive<EasyPayCustomMethod[]>([])
 const defaultBaseUrl = typeof window !== 'undefined' ? window.location.origin : ''
 
 const providerWebhookHintMap: Record<string, string> = {
+  wechat_personal: 'admin.settings.payment.personalWechatWebhookHint',
   stripe: 'admin.settings.payment.stripeWebhookHint',
   airwallex: 'admin.settings.payment.airwallexWebhookHint',
 }

@@ -55,6 +55,12 @@ func (h *PaymentWebhookHandler) WxpayNotify(c *gin.Context) {
 	h.handleNotify(c, payment.TypeWxpay)
 }
 
+// WechatPersonalNotify handles phone-side personal WeChat QR payment notifications.
+// POST /api/v1/payment/webhook/wechat-personal
+func (h *PaymentWebhookHandler) WechatPersonalNotify(c *gin.Context) {
+	h.handleNotify(c, payment.TypeWechatPersonal)
+}
+
 // StripeWebhook handles Stripe webhook events.
 // POST /api/v1/payment/webhook/stripe
 func (h *PaymentWebhookHandler) StripeWebhook(c *gin.Context) {

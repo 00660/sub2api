@@ -37,8 +37,14 @@ type paymentFulfillmentLease struct {
 // --- Payment Notification & Fulfillment ---
 
 func (s *PaymentService) HandlePaymentNotification(ctx context.Context, n *payment.PaymentNotification, pk string) error {
+	if n == nil {
+		return nil
+	}
 	if n.Status != payment.NotificationStatusSuccess {
 		return nil
+	}
+	if strings.TrimSpace(pk) == payment.TypeWechatPersonal && strings.TrimSpace(n.OrderID) == "" {
+		return s.handleWechatPersonalNotification(ctx, n, pk)
 	}
 	// Look up order by out_trade_no (the external order ID we sent to the provider)
 	order, err := s.entClient.PaymentOrder.Query().Where(paymentorder.OutTradeNo(n.OrderID)).Only(ctx)
