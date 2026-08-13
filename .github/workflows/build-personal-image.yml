@@ -36,3 +36,14 @@ jobs:
             VERSION=0.1.176
             COMMIT=${{ github.sha }}
             DATE=${{ github.event.head_commit.timestamp }}
+
+      - name: Export image artifact
+        run: |
+          docker pull ghcr.io/${{ github.repository_owner }}/sub2api:personal-v0.1.176
+          docker save ghcr.io/${{ github.repository_owner }}/sub2api:personal-v0.1.176 | zstd -T0 -3 -o sub2api-personal-v0.1.176.tar.zst
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sub2api-personal-v0.1.176-image
+          path: sub2api-personal-v0.1.176.tar.zst
+          retention-days: 1
